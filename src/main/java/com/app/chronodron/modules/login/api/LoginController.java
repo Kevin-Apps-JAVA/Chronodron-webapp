@@ -37,14 +37,14 @@ public class LoginController {
 
     @PostMapping("/login")
     public ResponseEntity<?> postMethodName(@Valid @RequestBody LoginRequest request) {
-        log.info("event:login_attempt cpf={} ocurredAt={}", CpfMasker.mask(request.cpf()), Instant.now());
+        log.info("event:login_attempt cpf:{} ocurredAt:{}", CpfMasker.mask(request.cpf()), Instant.now());
         try {
             LoginResponse response = loginService.login(request);
-            log.info("event:login_success cpf={} ocurredAt={}", CpfMasker.mask(request.cpf()), Instant.now());
+            log.info("event:login_success cpf:{} ocurredAt:{}", CpfMasker.mask(request.cpf()), Instant.now());
             return ResponseEntity.ok(response);
 
         } catch (AuthenticationException issue) {
-            log.warn("event:login_failure cpf={} ocurredAt={} cause={}",
+            log.warn("event:login_failure cpf:{} ocurredAt:{} cause:{}",
                     CpfMasker.mask(request.cpf()),
                     Instant.now(),
                     issue.getClass().getSimpleName());
