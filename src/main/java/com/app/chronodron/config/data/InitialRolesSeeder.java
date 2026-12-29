@@ -21,7 +21,7 @@ public class InitialRolesSeeder implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) {
         createIfMissing("SYSTEM_ADMIN");
-        createIfMissing("ADMIN");
+        createIfMissing("COMPANY_ADMIN");
     }
 
     private void createIfMissing(String name) {
