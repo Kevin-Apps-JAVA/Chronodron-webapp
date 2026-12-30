@@ -40,6 +40,9 @@ public class UsersEntity {
     @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
+    private String username;
+
     @Column(name = "cpf", nullable = false, unique = true, length = 11)
     private String cpf;
 
